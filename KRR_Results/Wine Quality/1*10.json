@@ -1,0 +1,35 @@
+{
+    "dataset": "Wine Quality",
+    "model": "ExactKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 1.0,
+    "lambda": 10.0,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 3.4119473007121996,
+        "std_cv_train_loss": 0.011575940485589901,
+        "mean_cv_val_loss": 3.7269238955094885,
+        "std_cv_val_loss": 0.05621733889527952,
+        "fold_train_losses": [
+            3.389885635020385,
+            3.412634381694038,
+            3.416667210294962,
+            3.4169688729339653,
+            3.423580403617648
+        ],
+        "fold_val_losses": [
+            3.8370855520899756,
+            3.701529875327608,
+            3.712407627511354,
+            3.7048968696969578,
+            3.678699552921548
+        ]
+    },
+    "final_train_loss": 3.249274637985308,
+    "final_test_loss": 3.648204379266589,
+    "training_time": 1.2537667099995815,
+    "inference_time": 0.11001325100005488
+}

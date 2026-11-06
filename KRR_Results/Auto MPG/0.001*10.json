@@ -1,0 +1,35 @@
+{
+    "dataset": "Auto MPG",
+    "model": "ExactKRR",
+    "n_train": 318,
+    "n_test": 80,
+    "n_features": 7,
+    "gamma": 0.001,
+    "lambda": 10.0,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 6.921743138596277,
+        "std_cv_train_loss": 0.10871429476691345,
+        "mean_cv_val_loss": 6.920175051961775,
+        "std_cv_val_loss": 0.6669092531624183,
+        "fold_train_losses": [
+            6.848172844424935,
+            6.913120968606861,
+            6.974981506641863,
+            7.09489212141309,
+            6.777548251894639
+        ],
+        "fold_val_losses": [
+            7.415959434027448,
+            6.90401290861582,
+            6.470840172776821,
+            5.962848827337889,
+            7.847213917050891
+        ]
+    },
+    "final_train_loss": 6.713229196884978,
+    "final_test_loss": 5.96347905523692,
+    "training_time": 0.0024153020003723213,
+    "inference_time": 0.0004006930003015441
+}

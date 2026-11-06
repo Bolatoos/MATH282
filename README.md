@@ -1,14 +1,19 @@
 # MATH 282 ML Course Project
-Compare two different ML algorithms.
-How to git
+Compare 3 different ML algorithms.
+
+# How to use github
 git pull
 git add .
-git commit -m “”
+git commit -m "help tips for update"
 git push
 
-1.Setup environment
-conda create -n dandan python=3.11
+# Setup environment
+conda create -n 'name' python=3.11
+conda install numpy pandas scikit-learn
+conda activate 'name'
 
-conda install numpy
-2.
-conda activate dandan
+# Datasets
+pip install ucimlrepo
+
+# Experiments
+OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 python main_KRR.py
