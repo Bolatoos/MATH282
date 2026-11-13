@@ -9,10 +9,10 @@ import loader
 from models.Nystrom import NystromKRR
 
 # Configuration
-DATASET = "Wine Quality_500"
-GAMMA_LIST = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1]
-LAMBDA_LIST = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1.0]
-N_COMPONENTS_LIST = [500]
+DATASET = "Wine Quality_Q1"
+GAMMA_LIST = [0.01]
+LAMBDA_LIST = [0.01]
+N_COMPONENTS_LIST = [3000, 4000]
 N_FOLDS = 5
 SEED = 42
 RESULTS_DIR = Path("Nystrom_Results") / DATASET
@@ -171,18 +171,18 @@ def main():
                     n_components=n_components
                 )
 
-            all_results.append(result)
+                all_results.append(result)
 
-            cv = result["cross_validation"]
+                cv = result["cross_validation"]
 
-            print(
-                f"{gamma:<8g} | "
-                f"{lambda_term:<8g} | "
-                f"{n_components:<12d} | "
-                f"{cv['mean_cv_train_loss']:<13.6f} | "
-                f"{cv['mean_cv_val_loss']:<11.6f} | "
-                f"{result['final_test_loss']:.6f}"
-            )
+                print(
+                    f"{gamma:<8g} | "
+                    f"{lambda_term:<8g} | "
+                    f"{n_components:<12d} | "
+                    f"{cv['mean_cv_train_loss']:<13.6f} | "
+                    f"{cv['mean_cv_val_loss']:<11.6f} | "
+                    f"{result['final_test_loss']:.6f}"
+                )
 
     # Select best hyperparameters based on CV validation RMSE
     best = min(
