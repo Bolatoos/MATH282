@@ -9,10 +9,10 @@ import loader
 from models.Nystrom import NystromKRR
 
 # Configuration
-DATASET = "Wine Quality"
-GAMMA_LIST = [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]
-LAMBDA_LIST = [0.0001]
-N_COMPONENTS =[500 1000 2000]
+DATASET = "Wine Quality_500"
+GAMMA_LIST = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1]
+LAMBDA_LIST = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1.0]
+N_COMPONENTS_LIST = [500]
 N_FOLDS = 5
 SEED = 42
 RESULTS_DIR = Path("Nystrom_Results") / DATASET
@@ -22,7 +22,7 @@ def rmse(y_true, y_pred):
     return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
 
 # Cross-Validation
-def cross_validation(X, y, gamma, lambda_term):
+def cross_validation(X, y, gamma, lambda_term, n_components):
     kf = KFold(
         n_splits=N_FOLDS,
         shuffle=True,
@@ -37,9 +37,10 @@ def cross_validation(X, y, gamma, lambda_term):
         y_train_fold = y[train_idx]
         y_val_fold = y[val_idx]
 
-        model = ExactKRR(
+        model = NystromKRR(
             gamma=gamma,
-            lambda_term=lambda_term
+            lambda_term=lambda_term,
+            n_components=n_components
         )
 
         # Train on current fold
@@ -62,14 +63,11 @@ def cross_validation(X, y, gamma, lambda_term):
         "fold_val_losses": val_losses
     }
 
-
-# ============================================================
 # Run Experiment
-# ============================================================
 
 def run_experiment(
     X_train, X_test, y_train, y_test,
-    gamma, lambda_term
+    gamma, lambda_term, n_components
 ):
 
     # Cross-validation
@@ -77,13 +75,15 @@ def run_experiment(
         X_train,
         y_train,
         gamma=gamma,
-        lambda_term=lambda_term
+        lambda_term=lambda_term,
+        n_components=n_components
     )
 
     # Train final model on full training set
-    model = ExactKRR(
+    model = NystromKRR(
         gamma=gamma,
-        lambda_term=lambda_term
+        lambda_term=lambda_term,
+        n_components=n_components
     )
 
     start = time.perf_counter()
@@ -104,7 +104,7 @@ def run_experiment(
     # Experiment results
     result = {
         "dataset": DATASET,
-        "model": "ExactKRR",
+        "model": "NystromKRR",
 
         "n_train": len(X_train),
         "n_test": len(X_test),
@@ -112,6 +112,7 @@ def run_experiment(
 
         "gamma": gamma,
         "lambda": lambda_term,
+        "n_components": n_components,
 
         "n_folds": N_FOLDS,
         "seed": SEED,
@@ -126,7 +127,7 @@ def run_experiment(
     }
 
     # Save JSON
-    filename = f"{gamma:g}*{lambda_term:g}.json"
+    filename = f"{gamma:g}*{lambda_term:g}*{n_components}.json"
     save_path = RESULTS_DIR / filename
 
     with open(save_path, "w") as f:
@@ -144,13 +145,13 @@ def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     # Load dataset once
-    X_train, X_test, y_train, y_test = loader.load_auto_mpg(
+    X_train, X_test, y_train, y_test = loader.load_wine_quality(
         random_state=SEED
     )
 
     all_results = []
 
-    print("\nGamma | Lambda | CV Train RMSE | CV Val RMSE | Test RMSE")
+    print("\nGamma | Lambda | N Components | CV Train RMSE | CV Val RMSE | Test RMSE")
     print("-" * 75)
 
     # Grid search
@@ -158,14 +159,17 @@ def main():
 
         for lambda_term in LAMBDA_LIST:
 
-            result = run_experiment(
-                X_train=X_train,
-                X_test=X_test,
-                y_train=y_train,
-                y_test=y_test,
-                gamma=gamma,
-                lambda_term=lambda_term
-            )
+            for n_components in N_COMPONENTS_LIST:
+
+                result = run_experiment(
+                    X_train=X_train,
+                    X_test=X_test,
+                    y_train=y_train,
+                    y_test=y_test,
+                    gamma=gamma,
+                    lambda_term=lambda_term,
+                    n_components=n_components
+                )
 
             all_results.append(result)
 
@@ -174,6 +178,7 @@ def main():
             print(
                 f"{gamma:<8g} | "
                 f"{lambda_term:<8g} | "
+                f"{n_components:<12d} | "
                 f"{cv['mean_cv_train_loss']:<13.6f} | "
                 f"{cv['mean_cv_val_loss']:<11.6f} | "
                 f"{result['final_test_loss']:.6f}"

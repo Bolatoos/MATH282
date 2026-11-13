@@ -1,0 +1,36 @@
+{
+    "dataset": "Wine Quality_500",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.001,
+    "lambda": 1.0,
+    "n_components": 500,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.7351593664037014,
+        "std_cv_train_loss": 0.00431246259206757,
+        "mean_cv_val_loss": 0.7380451177550119,
+        "std_cv_val_loss": 0.01771002573494092,
+        "fold_train_losses": [
+            0.728446271648459,
+            0.7416039537810085,
+            0.7365759353925703,
+            0.7332210354201532,
+            0.7359496357763163
+        ],
+        "fold_val_losses": [
+            0.7673199700351501,
+            0.7121200183761093,
+            0.7367181756777036,
+            0.7412343460297811,
+            0.7328330786563153
+        ]
+    },
+    "final_train_loss": 0.7341284270408982,
+    "final_test_loss": 0.7262193090346264,
+    "training_time": 0.09362245200009056,
+    "inference_time": 0.006637695999415882
+}

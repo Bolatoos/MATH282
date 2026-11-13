@@ -130,3 +130,43 @@ def load_wine_quality(test_size=0.2, random_state=42):
     print(f"Features:         {X_train.shape[1]}")
 
     return X_train, X_test, y_train, y_test
+
+def load_california_housing(test_size=0.2, random_state=42):
+    """
+    Load California Housing Dataset.
+    
+    Returns
+    -------
+    X_train : ndarray
+    X_test  : ndarray
+    y_train : ndarray
+    y_test  : ndarray
+    """
+
+    # Fetch dataset
+    california_housing = fetch_california_housing()
+
+    # Extract features and target
+    X = california_housing.data
+    y = california_housing.target
+
+    # Train/test split
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=test_size,
+        random_state=random_state
+    )
+
+    # Standardize features
+    scaler = StandardScaler()
+
+    X_train = scaler.fit_transform(X_train)
+    X_test = scaler.transform(X_test)
+
+    print("California Housing Dataset loaded.")
+    print(f"Training samples: {len(X_train)}")
+    print(f"Test samples:     {len(X_test)}")
+    print(f"Features:         {X_train.shape[1]}")
+
+    return X_train, X_test, y_train, y_test

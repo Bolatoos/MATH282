@@ -30,6 +30,6 @@
     },
     "final_train_loss": 0.7558806376094591,
     "final_test_loss": 0.73574414486517,
-    "training_time": 1.6064663779998227,
-    "inference_time": 0.11182195600031264
+    "training_time": 1.2887105750005503,
+    "inference_time": 0.1152471900004457
 }

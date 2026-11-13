@@ -17,3 +17,4 @@ pip install ucimlrepo
 
 # Experiments
 OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 python main_KRR.py
+OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 python main_Nystrom.py
