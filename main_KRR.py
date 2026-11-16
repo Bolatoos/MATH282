@@ -9,7 +9,7 @@ import loader
 from models.KRR import ExactKRR
 
 # Configuration
-DATASET = "Wine Quality"
+DATASET = "California Housing"
 GAMMA_LIST = [1e-5, 1e-4, 0.001, 0.01, 0.1, 1.0]
 LAMBDA_LIST = [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0]
 N_FOLDS = 5
@@ -143,7 +143,7 @@ def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     # Load dataset once
-    X_train, X_test, y_train, y_test = loader.load_wine_quality(
+    X_train, X_test, y_train, y_test = loader.load_california_housing(
         random_state=SEED
     )
 

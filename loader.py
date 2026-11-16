@@ -7,6 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.impute import SimpleImputer
 from scipy.spatial.distance import pdist
+from sklearn.datasets import fetch_california_housing
 
 
 def compute_median_distance(X_train, sample_size=1000, seed=42):

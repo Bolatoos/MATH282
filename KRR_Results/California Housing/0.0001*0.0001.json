@@ -1,0 +1,35 @@
+{
+    "dataset": "California Housing",
+    "model": "ExactKRR",
+    "n_train": 16512,
+    "n_test": 4128,
+    "n_features": 8,
+    "gamma": 0.0001,
+    "lambda": 0.0001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.6706312496749113,
+        "std_cv_train_loss": 0.00394371969306128,
+        "mean_cv_val_loss": 0.8705979164683744,
+        "std_cv_val_loss": 0.285606647605464,
+        "fold_train_losses": [
+            0.6692336827976861,
+            0.6683294860544757,
+            0.676717304964725,
+            0.6655247670699023,
+            0.673351007487767
+        ],
+        "fold_val_losses": [
+            0.9480712648006085,
+            1.3984612688080835,
+            0.6483517775794136,
+            0.6939088097543531,
+            0.6641964613994121
+        ]
+    },
+    "final_train_loss": 0.6693665536262453,
+    "final_test_loss": 0.7047742302729123,
+    "training_time": 50.03590221500008,
+    "inference_time": 2.0578555629999755
+}
