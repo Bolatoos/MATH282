@@ -6,16 +6,16 @@ import numpy as np
 from sklearn.model_selection import KFold
 
 import loader
-from models.RFF import RFFKRR
+from models.RFF import RFF
 
 
 # Configuration
-DATASET = "California Housing"
-GAMMA_LIST = [1e-5, 1e-4, 0.001, 0.01, 0.1, 1.0]
-LAMBDA_LIST = [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0]
+DATASET = "Wine Quality_Q1"
+GAMMA_LIST = [0.01]
+LAMBDA_LIST = [0.01]
 
 # Number of random Fourier features
-N_COMPONENTS = 500
+N_COMPONENTS_LIST = [10, 50, 100, 200, 500, 1000, 2000, 3000, 4000, 5000]
 
 N_FOLDS = 5
 SEED = 42
@@ -29,7 +29,7 @@ def rmse(y_true, y_pred):
     return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
 
 
-def cross_validation(X, y, gamma, lambda_term):
+def cross_validation(X, y, gamma, lambda_term, n_components):
     """Run K-fold cross-validation for one hyperparameter setting."""
     kf = KFold(
         n_splits=N_FOLDS,
@@ -46,10 +46,10 @@ def cross_validation(X, y, gamma, lambda_term):
         y_train_fold = y[train_idx]
         y_val_fold = y[val_idx]
 
-        model = RFFKRR(
+        model = RFF(
             gamma=gamma,
             lambda_term=lambda_term,
-            n_components=N_COMPONENTS,
+            n_components=n_components,
             random_state=SEED,
         )
 
@@ -81,6 +81,7 @@ def run_experiment(
     y_test,
     gamma,
     lambda_term,
+    n_components
 ):
     # Cross-validation
     cv_results = cross_validation(
@@ -88,13 +89,14 @@ def run_experiment(
         y_train,
         gamma=gamma,
         lambda_term=lambda_term,
+        n_components=n_components
     )
 
     # Fit the final model on the full training set
     model = RFF(
         gamma=gamma,
         lambda_term=lambda_term,
-        n_components=N_COMPONENTS,
+        n_components=n_components,
         random_state=SEED,
     )
 
@@ -115,12 +117,12 @@ def run_experiment(
 
     result = {
         "dataset": DATASET,
-        "model": "RFFKRR",
+        "model": "RFF",
 
         "n_train": len(X_train),
         "n_test": len(X_test),
         "n_features": X_train.shape[1],
-        "n_components": N_COMPONENTS,
+        "n_components": n_components,
 
         "gamma": gamma,
         "lambda": lambda_term,
@@ -140,7 +142,7 @@ def run_experiment(
     # Include n_components in the filename so different RFF sizes
     # do not overwrite one another.
     filename = (
-        f"{gamma:g}*{lambda_term:g}*m{N_COMPONENTS}.json"
+        f"{gamma:g}*{lambda_term:g}*m{n_components}.json"
     )
     save_path = RESULTS_DIR / filename
 
@@ -154,7 +156,7 @@ def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     # Load the dataset once
-    X_train, X_test, y_train, y_test = loader.load_california_housing(
+    X_train, X_test, y_train, y_test = loader.load_wine_quality(
         random_state=SEED
     )
 
@@ -169,26 +171,28 @@ def main():
     # Grid search
     for gamma in GAMMA_LIST:
         for lambda_term in LAMBDA_LIST:
-            result = run_experiment(
-                X_train=X_train,
-                X_test=X_test,
-                y_train=y_train,
-                y_test=y_test,
-                gamma=gamma,
-                lambda_term=lambda_term,
-            )
+            for n_components in N_COMPONENTS_LIST:
+                result = run_experiment(
+                    X_train=X_train,
+                    X_test=X_test,
+                    y_train=y_train,
+                    y_test=y_test,
+                    gamma=gamma,
+                    lambda_term=lambda_term,
+                    n_components=n_components
+                )
 
-            all_results.append(result)
-            cv = result["cross_validation"]
+                all_results.append(result)
+                cv = result["cross_validation"]
 
-            print(
-                f"{gamma:<8g} | "
-                f"{lambda_term:<8g} | "
-                f"{N_COMPONENTS:<10d} | "
-                f"{cv['mean_cv_train_loss']:<13.6f} | "
-                f"{cv['mean_cv_val_loss']:<11.6f} | "
-                f"{result['final_test_loss']:.6f}"
-            )
+                print(
+                    f"{gamma:<8g} | "
+                    f"{lambda_term:<8g} | "
+                    f"{n_components:<10d} | "
+                    f"{cv['mean_cv_train_loss']:<13.6f} | "
+                    f"{cv['mean_cv_val_loss']:<11.6f} | "
+                    f"{result['final_test_loss']:.6f}"
+                )
 
     # Select the best hyperparameters by CV validation RMSE
     best = min(

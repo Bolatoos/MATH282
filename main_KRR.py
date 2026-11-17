@@ -10,8 +10,8 @@ from models.KRR import ExactKRR
 
 # Configuration
 DATASET = "California Housing"
-GAMMA_LIST = [1e-5, 1e-4, 0.001, 0.01, 0.1, 1.0]
-LAMBDA_LIST = [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0]
+GAMMA_LIST = [0.1]
+LAMBDA_LIST = [10.0]
 N_FOLDS = 5
 SEED = 42
 RESULTS_DIR = Path("KRR_Results") / DATASET
