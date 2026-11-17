@@ -10,7 +10,7 @@ from models.KRR import ExactKRR
 
 # Configuration
 DATASET = "California Housing"
-GAMMA_LIST = [0.1]
+GAMMA_LIST = [0.01]
 LAMBDA_LIST = [10.0]
 N_FOLDS = 5
 SEED = 42
