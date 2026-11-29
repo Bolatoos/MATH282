@@ -17,8 +17,7 @@ def rff_features(X, W, b):
 class RFF:
     """Kernel Ridge Regression using Random Fourier Features."""
 
-    def __init__(self, gamma=1.0, lambda_term=0.01,
-                 n_components=1000, random_state=42):
+    def __init__(self, gamma=1.0, lambda_term=0.01, n_components=1000, random_state=42):
         self.gamma = gamma
         self.lambda_term = lambda_term
         self.n_components = n_components

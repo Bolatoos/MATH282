@@ -28,7 +28,6 @@ def rmse(y_true, y_pred):
     y_pred = np.asarray(y_pred).reshape(-1)
     return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
 
-
 def cross_validation(X, y, gamma, lambda_term, n_components):
     """Run K-fold cross-validation for one hyperparameter setting."""
     kf = KFold(

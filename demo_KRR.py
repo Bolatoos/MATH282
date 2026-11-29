@@ -1,0 +1,58 @@
+from pathlib import Path
+
+import loader
+from models.KRR import ExactKRR
+from utils import run_experiment
+
+DATASET = "Auto MPG_best"
+GAMMA_LIST = [0.01]
+LAMBDA_LIST = [0.1]
+N_FOLDS = 5
+SEED = 42
+RESULTS_DIR = Path("KRR_Results") / DATASET
+
+
+def main():
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    X_train, X_test, y_train, y_test = loader.load_auto_mpg(random_state=SEED)
+    all_results = []
+    print("\nGamma | Lambda | CV Train RMSE | CV Val RMSE | Test RMSE")
+    print("-" * 75)
+
+    for gamma in GAMMA_LIST:
+        for lambda_term in LAMBDA_LIST:
+            result = run_experiment(
+                X_train, X_test, y_train, y_test,
+                dataset=DATASET, model_name="ExactKRR",
+                model_factory=lambda gamma=gamma, lambda_term=lambda_term:
+                    ExactKRR(gamma=gamma, lambda_term=lambda_term),
+                gamma=gamma, lambda_term=lambda_term,
+                results_dir=RESULTS_DIR, n_folds=N_FOLDS, seed=SEED,
+            )
+            all_results.append(result)
+            cv = result["cross_validation"]
+            print(f"{gamma:<8g} | {lambda_term:<8g} | "
+                  f"{cv['mean_cv_train_loss']:<13.6f} | "
+                  f"{cv['mean_cv_val_loss']:<11.6f} | "
+                  f"{result['final_test_loss']:.6f}")
+
+    best = min(all_results, key=lambda r: r["cross_validation"]["mean_cv_val_loss"])
+    print("\nBest Hyperparameters")
+    print(f"Gamma: {best['gamma']}; Lambda: {best['lambda']}")
+    print(f"CV Train RMSE: {best['cross_validation']['mean_cv_train_loss']:.6f}")
+    print(f"CV Validation RMSE: {best['cross_validation']['mean_cv_val_loss']:.6f}")
+    print(f"Final Train RMSE: {best['final_train_loss']:.6f}")
+    print(f"Final Test RMSE: {best['final_test_loss']:.6f}")
+    print(f"Training time: {best['training_time']:.3f} s")
+    print(f"Training peak RSS: {best['training_resources']['peak_rss_mib']:.1f} MiB")
+    print(f"Additional peak RSS: "
+          f"{best['training_resources']['additional_peak_rss_mib']:.1f} MiB")
+    print(f"Estimated training FLOPs: "
+          f"{best['cost_estimate']['estimated_training_flops']:.3e}")
+    print(f"Inference time: {best['inference_time']:.3f} s")
+    print(f"Inference peak RSS: {best['inference_resources']['peak_rss_mib']:.1f} MiB")
+    print("\nAll experiments completed!")
+
+
+if __name__ == "__main__":
+    main()
