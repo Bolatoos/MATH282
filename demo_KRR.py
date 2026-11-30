@@ -4,9 +4,18 @@ import loader
 from models.KRR import ExactKRR
 from utils import run_experiment
 
-DATASET = "Auto MPG_best"
+# DATASET = "Auto MPG_flops"
+# GAMMA_LIST = [0.01]
+# LAMBDA_LIST = [0.001]
+
+DATASET = "Wine Quality_flops"
 GAMMA_LIST = [0.01]
-LAMBDA_LIST = [0.1]
+LAMBDA_LIST = [0.01]
+
+# DATASET = "California Housing_flops"
+# GAMMA_LIST = [0.1]
+# LAMBDA_LIST = [0.01]
+
 N_FOLDS = 5
 SEED = 42
 RESULTS_DIR = Path("KRR_Results") / DATASET
@@ -14,7 +23,7 @@ RESULTS_DIR = Path("KRR_Results") / DATASET
 
 def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    X_train, X_test, y_train, y_test = loader.load_auto_mpg(random_state=SEED)
+    X_train, X_test, y_train, y_test = loader.load_wine_quality(random_state=SEED)
     all_results = []
     print("\nGamma | Lambda | CV Train RMSE | CV Val RMSE | Test RMSE")
     print("-" * 75)

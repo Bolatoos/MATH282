@@ -4,10 +4,19 @@ import loader
 from models.RFF import RFF
 from utils import run_experiment
 
-DATASET = "Wine Quality_Q2"
-GAMMA_LIST = [0.01]
+# DATASET = "Auto MPG_flops"
+# GAMMA_LIST = [0.01]
+# LAMBDA_LIST = [0.001]
+
+# DATASET = "Wine Quality_best"
+# GAMMA_LIST = [0.01]
+# LAMBDA_LIST = [0.01]
+
+DATASET = "California Housing_best"
+GAMMA_LIST = [0.1]
 LAMBDA_LIST = [0.01]
-N_COMPONENTS_LIST = [10, 50, 100, 200, 500, 1000, 2000, 3000, 4000, 5000]
+
+N_COMPONENTS_LIST = [10, 50, 100, 500, 1000, 5000]
 N_FOLDS = 5
 SEED = 42
 RESULTS_DIR = Path("RFF_Results") / DATASET
@@ -15,7 +24,7 @@ RESULTS_DIR = Path("RFF_Results") / DATASET
 
 def main():
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    X_train, X_test, y_train, y_test = loader.load_wine_quality(random_state=SEED)
+    X_train, X_test, y_train, y_test = loader.load_california_housing(random_state=SEED)
     all_results = []
     print("\nGamma | Lambda | Components | CV Train RMSE | CV Val RMSE | Test RMSE")
     print("-" * 90)

@@ -171,3 +171,79 @@ def load_california_housing(test_size=0.2, random_state=42):
     print(f"Features:         {X_train.shape[1]}")
 
     return X_train, X_test, y_train, y_test
+
+
+def load_online_news_popularity(
+    test_size=0.2,
+    sample_size=30_000,
+    random_state=42
+):
+    """
+    Load the UCI Online News Popularity dataset (ID=332).
+
+    Target: shares
+
+    Returns
+    -------
+    X_train : ndarray
+    X_test  : ndarray
+    y_train : ndarray
+    y_test  : ndarray
+    """
+
+    # Fetch dataset
+    news = fetch_ucirepo(id=332)
+
+    # Extract features and target
+    X = news.data.features.copy()
+    y = news.data.targets.iloc[:, 0].copy()
+
+    # Drop non-predictive columns if present
+    X = X.drop(columns=["url", "timedelta"], errors="ignore")
+
+    # Convert features and target to numeric
+    X = X.replace("?", np.nan)
+    X = X.apply(pd.to_numeric, errors="coerce")
+    y = pd.to_numeric(y, errors="coerce")
+
+    # Keep feature and target rows aligned; remove rows with missing target
+    data = X.copy()
+    data["shares"] = y
+    data = data.dropna(subset=["shares"])
+
+    # Randomly sample rows
+    if sample_size is not None:
+        if sample_size > len(data):
+            raise ValueError(
+                f"sample_size={sample_size} exceeds dataset size ({len(data)})."
+            )
+        data = data.sample(n=sample_size, random_state=random_state)
+
+    X = data.drop(columns=["shares"])
+    y = data["shares"].to_numpy(dtype=np.float64)
+
+    # Train/test split
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=test_size,
+        random_state=random_state
+    )
+
+    # Handle missing feature values
+    imputer = SimpleImputer(strategy="median")
+    X_train = imputer.fit_transform(X_train)
+    X_test = imputer.transform(X_test)
+
+    # Standardize features
+    scaler = StandardScaler()
+    X_train = scaler.fit_transform(X_train)
+    X_test = scaler.transform(X_test)
+
+    print("Online News Popularity Dataset loaded.")
+    print(f"Samples used:     {len(data)}")
+    print(f"Training samples: {len(X_train)}")
+    print(f"Test samples:     {len(X_test)}")
+    print(f"Features:         {X_train.shape[1]}")
+
+    return X_train, X_test, y_train, y_test

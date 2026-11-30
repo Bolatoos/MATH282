@@ -1,0 +1,57 @@
+{
+    "dataset": "Auto MPG_best",
+    "model": "ExactKRR",
+    "n_train": 318,
+    "n_test": 80,
+    "n_features": 7,
+    "gamma": 0.01,
+    "lambda": 0.001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 2.396784839498997,
+        "std_cv_train_loss": 0.06434214919742745,
+        "mean_cv_val_loss": 2.8394399274111937,
+        "std_cv_val_loss": 0.23636422232996282,
+        "fold_train_losses": [
+            2.3266611333295892,
+            2.336403398340338,
+            2.410847053826057,
+            2.505795497855009,
+            2.4042171141439916
+        ],
+        "fold_val_losses": [
+            3.2183104910704743,
+            2.923243725113593,
+            2.7826361355149363,
+            2.48956568065937,
+            2.783443604697595
+        ]
+    },
+    "final_train_loss": 2.4253825143987657,
+    "final_test_loss": 2.2173225664831047,
+    "training_time": 0.004714737999961471,
+    "inference_time": 0.0007770470000423302,
+    "training_resources": {
+        "time_seconds": 0.004714737999961471,
+        "baseline_rss_mib": 173.7421875,
+        "peak_rss_mib": 173.7421875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0007770470000423302,
+        "baseline_rss_mib": 172.58203125,
+        "peak_rss_mib": 172.83203125,
+        "additional_peak_rss_mib": 0.25
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 23367912.0,
+        "estimated_inference_flops": 488454.0,
+        "training_rbf_exp_calls": 101124,
+        "inference_rbf_exp_calls": 25440,
+        "one_training_kernel_matrix_mib": 0.771514892578125,
+        "training_kernel_and_A_copy_mib": 1.54302978515625,
+        "one_test_kernel_matrix_mib": 0.194091796875,
+        "note": "RBF exp and memory copies excluded; LU leading-term estimate"
+    }
+}

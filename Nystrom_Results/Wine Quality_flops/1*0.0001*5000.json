@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 1.0,
+    "lambda": 0.0001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.00046251838644206734,
+        "std_cv_train_loss": 2.114424037687902e-05,
+        "mean_cv_val_loss": 1.982245504131578,
+        "std_cv_val_loss": 0.08474680959655514,
+        "fold_train_losses": [
+            0.0004876202731468011,
+            0.00043552236950349907,
+            0.00043916942623083757,
+            0.00047261762038949823,
+            0.0004776622429397009
+        ],
+        "fold_val_losses": [
+            2.1443609043683125,
+            1.9700993559437003,
+            1.9409740643010733,
+            1.9584763121973612,
+            1.8973168838474432
+        ]
+    },
+    "final_train_loss": 0.3596408568499715,
+    "final_test_loss": 1.9753856442955022,
+    "training_time": 11.745297064999704,
+    "inference_time": 0.08916469699988738,
+    "training_resources": {
+        "time_seconds": 11.745297064999704,
+        "baseline_rss_mib": 311.27734375,
+        "peak_rss_mib": 1425.02734375,
+        "additional_peak_rss_mib": 1113.75
+    },
+    "inference_resources": {
+        "time_seconds": 0.08916469699988738,
+        "baseline_rss_mib": 311.23828125,
+        "peak_rss_mib": 360.6875,
+        "additional_peak_rss_mib": 49.44921875
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 1729484467472.3335,
+        "estimated_training_flops_excluding_eigh": 604484467472.3334,
+        "estimated_inference_flops": 175631000.0,
+        "training_rbf_exp_calls": 50985000,
+        "inference_rbf_exp_calls": 6500000,
+        "landmark_kernel_matrix_mib": 190.73486328125,
+        "one_training_batch_kernel_matrix_mib": 156.25,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 5000
+}

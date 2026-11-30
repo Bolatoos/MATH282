@@ -1,0 +1,58 @@
+{
+    "dataset": "California Housing_best",
+    "model": "NystromKRR",
+    "n_train": 16512,
+    "n_test": 4128,
+    "n_features": 8,
+    "gamma": 0.1,
+    "lambda": 0.01,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.6317830693867273,
+        "std_cv_train_loss": 0.001192847660637411,
+        "mean_cv_val_loss": 0.6362939840735569,
+        "std_cv_val_loss": 0.015651336431446616,
+        "fold_train_losses": [
+            0.6322236006766035,
+            0.631084260717107,
+            0.6335981295362649,
+            0.6319859518399467,
+            0.6300234041637146
+        ],
+        "fold_val_losses": [
+            0.6554625506596488,
+            0.6311984230726985,
+            0.6122073801801103,
+            0.6513288042416476,
+            0.6312727622136795
+        ]
+    },
+    "final_train_loss": 0.6218413637046457,
+    "final_test_loss": 0.6294708405184688,
+    "training_time": 0.029080979998980183,
+    "inference_time": 0.004730689999632887,
+    "training_resources": {
+        "time_seconds": 0.029080979998980183,
+        "baseline_rss_mib": 183.88671875,
+        "peak_rss_mib": 185.51171875,
+        "additional_peak_rss_mib": 1.625
+    },
+    "inference_resources": {
+        "time_seconds": 0.004730689999632887,
+        "baseline_rss_mib": 182.4453125,
+        "peak_rss_mib": 182.4453125,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 703678748.6666666,
+        "estimated_training_flops_excluding_eigh": 694678748.6666666,
+        "estimated_inference_flops": 8729592.0,
+        "training_rbf_exp_calls": 1661200,
+        "inference_rbf_exp_calls": 412800,
+        "landmark_kernel_matrix_mib": 0.0762939453125,
+        "one_training_batch_kernel_matrix_mib": 3.125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 100
+}

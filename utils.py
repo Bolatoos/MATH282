@@ -49,14 +49,30 @@ def get_memory_usage(func, *args, sample_interval=0.005, **kwargs):
     }
 
 
-def _rbf_flops(rows, columns, d, right_norm_repetitions=1):
-    """Scalar arithmetic in the supplied rbf_kernel; exp counted separately."""
-    norms = (
-        rows + right_norm_repetitions * columns
-    ) * (2 * d - 1)
-    dot = rows * columns * (2 * d - 1)
-    distance_and_scale = 4 * rows * columns
-    return norms + dot + distance_and_scale
+def _rbf_flops(n_rows, n_landmarks, n_features, landmark_norm_repeats=1):
+    """
+    Count arithmetic FLOPs for the supplied rbf_kernel implementation.
+
+    Excludes np.maximum comparisons and np.exp calls.
+    Counts each add/subtract/multiply as one FLOP.
+    """
+    a = n_rows
+    b = n_landmarks
+    d = n_features
+    repeats = landmark_norm_repeats
+
+    # sum(X1**2, axis=1) and sum(X2**2, axis=1)
+    x1_norms = a * (2 * d - 1)
+    x2_norms = repeats * b * (2 * d - 1)
+
+    # X1 @ X2.T, then:
+    # distances *= -2
+    # distances += x1_sq
+    # distances += x2_sq
+    # distances *= -gamma
+    pairwise = a * b * (2 * d + 3)
+
+    return x1_norms + x2_norms + pairwise
 
 
 def get_flops(
@@ -154,68 +170,97 @@ def get_flops(
         if batch_size < 1:
             raise ValueError("batch_size must be positive")
 
-        # The model itself caps the landmark count at n.
+        # The model caps the landmark count at n.
         m = min(n_components, n)
+
         train_batches = (n + batch_size - 1) // batch_size
         test_batches = (t + batch_size - 1) // batch_size
 
-        # Landmark kernel W and batched cross-kernel C.
-        # Each batch recalculates the landmarks' squared norms.
+        # The actual retained rank depends on the data.
+        # The function only receives dimensions, so assume full rank.
+        r = m
+
+        # W = rbf_kernel(landmarks, landmarks, gamma)
         w_kernel = _rbf_flops(m, m, d)
+
+        # Each training batch calls rbf_kernel(X_batch, landmarks, gamma).
+        # Landmark squared norms are recomputed in every call.
         c_kernel = _rbf_flops(
-            n, m, d, train_batches
+            n, m, d, landmark_norm_repeats=train_batches
         )
 
-        # Full-rank assumption: Z = C @ basis has m columns.
-        features = n * m * (2 * m - 1)
+        # basis = eigenvectors[:, keep] / sqrt(eigenvalues[keep])
+        # sqrt calls are excluded; elementwise divisions are counted.
+        basis_normalization = m * r
 
-        # Sum of Z_batch.T @ Z_batch across batches.
-        gram = m * m * (2 * n - train_batches)
+        # tolerance = eps * m * eigenvalues[-1]
+        tolerance_ops = 2
 
-        # Sum of Z_batch.T @ y_batch across batches.
-        rhs = m * (2 * n - train_batches)
+        # For each batch:
+        # Z_batch = C_batch @ basis, where C is (q,m), basis is (m,r)
+        features = n * r * (2 * m - 1)
 
-        solve = (2 / 3) * m**3 + 2 * m**2
-        final_coef = m * (2 * m - 1)
+        # Sum Z_batch.T @ Z_batch across batches.
+        # Batch sizes sum to n, and each batch contributes a length-q
+        # dot product for every entry of the r-by-r result.
+        gram = r * r * (2 * n - train_batches)
 
-        # Adding each batch result into gram/rhs and adding lambda.
-        adds = train_batches * (m * m + m) + m
+        # Sum Z_batch.T @ y_batch across batches.
+        rhs = r * (2 * n - train_batches)
+
+        # gram = lambda * eye(r): NumPy's elementwise multiplication
+        # covers the full r-by-r array.
+        ridge_initialization = r * r
+
+        # gram += batch_gram; rhs += batch_rhs
+        accumulation = train_batches * (r * r + r)
+
+        # np.linalg.solve(gram, rhs), estimated as LU plus one RHS solve.
+        solve = (2 / 3) * r**3 + 2 * r**2
+
+        # landmark_coef_ = basis @ weights
+        final_coef = m * (2 * r - 1)
 
         fit_without_eigh = (
             w_kernel
             + c_kernel
+            + basis_normalization
+            + tolerance_ops
             + features
             + gram
             + rhs
+            + ridge_initialization
+            + accumulation
             + solve
             + final_coef
-            + adds
         )
-
+        
+        # Approximate cost of symmetric eigendecomposition with eigenvectors
+        eigh_flops = 9.0 * m**3
+        fit_with_eigh = fit_without_eigh + eigh_flops
+        # Prediction calls rbf_kernel once per test batch, recomputing
+        # landmark squared norms each time.
         test_kernel = _rbf_flops(
-            t, m, d, test_batches
+            t, m, d, landmark_norm_repeats=test_batches
         )
         predict = test_kernel + t * (2 * m - 1)
 
-        return {
-            # Total training FLOPs cannot be stated from this estimate:
-            # np.linalg.eigh is not included.
-            "estimated_training_flops": None,
-            "estimated_training_flops_excluding_eigh": float(
-                fit_without_eigh
-            ),
-            "estimated_inference_flops": float(predict),
-            "training_rbf_exp_calls": m * m + n * m,
-            "inference_rbf_exp_calls": t * m,
-            "landmark_kernel_matrix_mib": 8 * m * m / mib,
-            "one_training_batch_kernel_matrix_mib": (
-                8 * min(n, batch_size) * m / mib
-            ),
-            "note": (
-                "Fit excludes eigh and assumes full rank m; "
-                "actual retained rank may be smaller"
-            ),
-        }
+    return {
+        "estimated_training_flops": float(fit_with_eigh),
+        "estimated_training_flops_excluding_eigh": float(fit_without_eigh),
+        "estimated_inference_flops": float(predict),
+        "training_rbf_exp_calls": m * m + n * m,
+        "inference_rbf_exp_calls": t * m,
+        "landmark_kernel_matrix_mib": 8 * m * m / mib,
+        "one_training_batch_kernel_matrix_mib": (
+            8 * min(n, batch_size) * m / mib
+        ),
+        "note": (
+            "Training FLOPs include an approximate 9*m^3 cost for eigh; "
+            "actual cost depends on the LAPACK implementation. "
+            "Numerical rank is assumed to be full."
+        ),
+    }
 
     raise ValueError(f"Unknown model_name: {model_name}")
 

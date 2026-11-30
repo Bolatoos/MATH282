@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.1,
+    "lambda": 0.01,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 2.211624723187009,
+        "std_cv_train_loss": 0.17008037300084383,
+        "mean_cv_val_loss": 2.201831039665332,
+        "std_cv_val_loss": 0.1499124940761336,
+        "fold_train_losses": [
+            2.1511628628189423,
+            2.3036680358396446,
+            2.128669430036462,
+            2.486618524805554,
+            1.9880047624344424
+        ],
+        "fold_val_losses": [
+            2.2585885919981035,
+            2.285511934686003,
+            2.051153081720262,
+            2.4061850749725076,
+            2.007716514949783
+        ]
+    },
+    "final_train_loss": 1.9561438572719407,
+    "final_test_loss": 1.9823877160756747,
+    "training_time": 0.0014245860002120025,
+    "inference_time": 0.00033118800001830095,
+    "training_resources": {
+        "time_seconds": 0.0014245860002120025,
+        "baseline_rss_mib": 311.2421875,
+        "peak_rss_mib": 311.2421875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.00033118800001830095,
+        "baseline_rss_mib": 311.2421875,
+        "peak_rss_mib": 311.2421875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 3552755.6666666665,
+        "estimated_training_flops_excluding_eigh": 3543755.6666666665,
+        "estimated_inference_flops": 377210.0,
+        "training_rbf_exp_calls": 52070,
+        "inference_rbf_exp_calls": 13000,
+        "landmark_kernel_matrix_mib": 0.000762939453125,
+        "one_training_batch_kernel_matrix_mib": 0.3125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 10
+}

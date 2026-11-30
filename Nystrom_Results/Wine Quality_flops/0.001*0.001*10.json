@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.001,
+    "lambda": 0.001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.7427087694105408,
+        "std_cv_train_loss": 0.013548245040404675,
+        "mean_cv_val_loss": 0.7464660455558756,
+        "std_cv_val_loss": 0.03343930287001626,
+        "fold_train_losses": [
+            0.7689988521201861,
+            0.7423025071660511,
+            0.7347690303843865,
+            0.7326397475301346,
+            0.7348337098519456
+        ],
+        "fold_val_losses": [
+            0.8107003786748022,
+            0.7147101375786419,
+            0.7300311082471761,
+            0.7438129012802088,
+            0.7330757019985489
+        ]
+    },
+    "final_train_loss": 0.735267912148363,
+    "final_test_loss": 0.7333507502019578,
+    "training_time": 0.0013693099999727565,
+    "inference_time": 0.0002843180000127177,
+    "training_resources": {
+        "time_seconds": 0.0013693099999727565,
+        "baseline_rss_mib": 285.046875,
+        "peak_rss_mib": 285.046875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0002843180000127177,
+        "baseline_rss_mib": 285.046875,
+        "peak_rss_mib": 285.046875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 3552755.6666666665,
+        "estimated_training_flops_excluding_eigh": 3543755.6666666665,
+        "estimated_inference_flops": 377210.0,
+        "training_rbf_exp_calls": 52070,
+        "inference_rbf_exp_calls": 13000,
+        "landmark_kernel_matrix_mib": 0.000762939453125,
+        "one_training_batch_kernel_matrix_mib": 0.3125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 10
+}

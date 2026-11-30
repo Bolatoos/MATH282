@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 1.0,
+    "lambda": 0.1,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 4.219520813852014,
+        "std_cv_train_loss": 0.0857566980149059,
+        "mean_cv_val_loss": 4.1696054565500535,
+        "std_cv_val_loss": 0.06001312793145261,
+        "fold_train_losses": [
+            4.106983653864002,
+            4.3725895622681366,
+            4.210270854122176,
+            4.1967536312047455,
+            4.211006367801013
+        ],
+        "fold_val_losses": [
+            4.169250432328358,
+            4.2746204825103336,
+            4.1389944718206175,
+            4.1732068945257295,
+            4.091955001565232
+        ]
+    },
+    "final_train_loss": 4.138706411013996,
+    "final_test_loss": 4.164733574883636,
+    "training_time": 0.008400501000323857,
+    "inference_time": 0.0013409499997578678,
+    "training_resources": {
+        "time_seconds": 0.008400501000323857,
+        "baseline_rss_mib": 311.27734375,
+        "peak_rss_mib": 311.27734375,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0013409499997578678,
+        "baseline_rss_mib": 311.27734375,
+        "peak_rss_mib": 311.27734375,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 231486305.66666666,
+        "estimated_training_flops_excluding_eigh": 222486305.66666666,
+        "estimated_inference_flops": 3538100.0,
+        "training_rbf_exp_calls": 529700,
+        "inference_rbf_exp_calls": 130000,
+        "landmark_kernel_matrix_mib": 0.0762939453125,
+        "one_training_batch_kernel_matrix_mib": 3.125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 100
+}

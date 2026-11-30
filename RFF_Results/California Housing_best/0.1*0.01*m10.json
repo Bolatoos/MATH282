@@ -1,0 +1,57 @@
+{
+    "dataset": "California Housing_best",
+    "model": "RFF",
+    "n_train": 16512,
+    "n_test": 4128,
+    "n_features": 8,
+    "gamma": 0.1,
+    "lambda": 0.01,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.8310817173265939,
+        "std_cv_train_loss": 0.006481777633962805,
+        "mean_cv_val_loss": 0.8314327530473131,
+        "std_cv_val_loss": 0.025612528444605993,
+        "fold_train_losses": [
+            0.8217104052597969,
+            0.835982354187396,
+            0.8382805110168303,
+            0.825097835081406,
+            0.8343374810875404
+        ],
+        "fold_val_losses": [
+            0.8681872305235852,
+            0.8119359983086517,
+            0.8027382660593769,
+            0.8553200596725096,
+            0.8189822106724421
+        ]
+    },
+    "final_train_loss": 0.8311789871145596,
+    "final_test_loss": 0.8505671086027387,
+    "training_time": 0.00398752900036925,
+    "inference_time": 0.0008262629999080673,
+    "training_resources": {
+        "time_seconds": 0.00398752900036925,
+        "baseline_rss_mib": 171.11328125,
+        "peak_rss_mib": 171.23828125,
+        "additional_peak_rss_mib": 0.125
+    },
+    "inference_resources": {
+        "time_seconds": 0.0008262629999080673,
+        "baseline_rss_mib": 171.23828125,
+        "peak_rss_mib": 171.23828125,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 6440446.666666667,
+        "estimated_inference_flops": 780192.0,
+        "training_cos_calls": 165120,
+        "inference_cos_calls": 41280,
+        "training_feature_matrix_mib": 1.259765625,
+        "ridge_matrix_mib": 0.000762939453125,
+        "note": "cos, random sampling, and memory copies excluded; LU leading-term estimate"
+    },
+    "n_components": 10
+}

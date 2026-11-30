@@ -1,0 +1,57 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "RFF",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.001,
+    "lambda": 0.0001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.6787640553081349,
+        "std_cv_train_loss": 0.004169950972180427,
+        "mean_cv_val_loss": 0.7039269132969782,
+        "std_cv_val_loss": 0.015297460918089353,
+        "fold_train_losses": [
+            0.6753106538436302,
+            0.6846858242390498,
+            0.6803107377647348,
+            0.67291617964376,
+            0.6805968810494996
+        ],
+        "fold_val_losses": [
+            0.716169204383793,
+            0.6751424007772147,
+            0.7059438370112123,
+            0.7175957928136698,
+            0.7047833314990014
+        ]
+    },
+    "final_train_loss": 0.6792868873663347,
+    "final_test_loss": 0.691163017138295,
+    "training_time": 2.4683303969995904,
+    "inference_time": 0.18539267500000278,
+    "training_resources": {
+        "time_seconds": 2.4683303969995904,
+        "baseline_rss_mib": 242.30859375,
+        "peak_rss_mib": 821.99609375,
+        "additional_peak_rss_mib": 579.6875
+    },
+    "inference_resources": {
+        "time_seconds": 0.18539267500000278,
+        "baseline_rss_mib": 242.57421875,
+        "peak_rss_mib": 341.71875,
+        "additional_peak_rss_mib": 99.14453125
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 343857958333.3333,
+        "estimated_inference_flops": 162498700.0,
+        "training_cos_calls": 25985000,
+        "inference_cos_calls": 6500000,
+        "training_feature_matrix_mib": 198.24981689453125,
+        "ridge_matrix_mib": 190.73486328125,
+        "note": "cos, random sampling, and memory copies excluded; LU leading-term estimate"
+    },
+    "n_components": 5000
+}

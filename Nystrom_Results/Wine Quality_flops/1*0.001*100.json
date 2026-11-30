@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 1.0,
+    "lambda": 0.001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 4.218357782166533,
+        "std_cv_train_loss": 0.08581628053042986,
+        "mean_cv_val_loss": 4.157757387270776,
+        "std_cv_val_loss": 0.06257812544977401,
+        "fold_train_losses": [
+            4.105751569674043,
+            4.371549547293104,
+            4.209008177439471,
+            4.195702880740347,
+            4.209776735685695
+        ],
+        "fold_val_losses": [
+            4.157978045679943,
+            4.266716121871878,
+            4.126771182432893,
+            4.161619041283728,
+            4.07570254508544
+        ]
+    },
+    "final_train_loss": 4.13773628334508,
+    "final_test_loss": 4.158591770188689,
+    "training_time": 0.00823143399975379,
+    "inference_time": 0.0021719840001424018,
+    "training_resources": {
+        "time_seconds": 0.00823143399975379,
+        "baseline_rss_mib": 311.09375,
+        "peak_rss_mib": 311.09375,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0021719840001424018,
+        "baseline_rss_mib": 311.09375,
+        "peak_rss_mib": 311.09375,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 231486305.66666666,
+        "estimated_training_flops_excluding_eigh": 222486305.66666666,
+        "estimated_inference_flops": 3538100.0,
+        "training_rbf_exp_calls": 529700,
+        "inference_rbf_exp_calls": 130000,
+        "landmark_kernel_matrix_mib": 0.0762939453125,
+        "one_training_batch_kernel_matrix_mib": 3.125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 100
+}

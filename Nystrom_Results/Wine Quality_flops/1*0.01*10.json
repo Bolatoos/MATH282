@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 1.0,
+    "lambda": 0.01,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 5.4674869201663245,
+        "std_cv_train_loss": 0.12477792011770976,
+        "mean_cv_val_loss": 5.402554026629356,
+        "std_cv_val_loss": 0.12031407892854727,
+        "fold_train_losses": [
+            5.509828648930143,
+            5.685972334181067,
+            5.383751048238424,
+            5.325900765987269,
+            5.431981803494717
+        ],
+        "fold_val_losses": [
+            5.494655200866024,
+            5.583245751975497,
+            5.316715463931012,
+            5.252503714595341,
+            5.365650001778908
+        ]
+    },
+    "final_train_loss": 5.259716054356645,
+    "final_test_loss": 5.210702675867431,
+    "training_time": 0.0018474119997335947,
+    "inference_time": 0.0005552220000026864,
+    "training_resources": {
+        "time_seconds": 0.0018474119997335947,
+        "baseline_rss_mib": 311.046875,
+        "peak_rss_mib": 311.046875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0005552220000026864,
+        "baseline_rss_mib": 311.046875,
+        "peak_rss_mib": 311.046875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 3552755.6666666665,
+        "estimated_training_flops_excluding_eigh": 3543755.6666666665,
+        "estimated_inference_flops": 377210.0,
+        "training_rbf_exp_calls": 52070,
+        "inference_rbf_exp_calls": 13000,
+        "landmark_kernel_matrix_mib": 0.000762939453125,
+        "one_training_batch_kernel_matrix_mib": 0.3125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 10
+}

@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.1,
+    "lambda": 0.0001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.6056539090185842,
+        "std_cv_train_loss": 0.020749616416011044,
+        "mean_cv_val_loss": 0.7975464785319508,
+        "std_cv_val_loss": 0.03343154584398434,
+        "fold_train_losses": [
+            0.5913040250475253,
+            0.6065369549216135,
+            0.5939135492101587,
+            0.5909582725628888,
+            0.6455567433507342
+        ],
+        "fold_val_losses": [
+            0.8224617823520801,
+            0.7642132952114309,
+            0.78709979224365,
+            0.7647330596493149,
+            0.8492244632032777
+        ]
+    },
+    "final_train_loss": 0.6253998170129347,
+    "final_test_loss": 0.7706621438809356,
+    "training_time": 0.2778756460002114,
+    "inference_time": 0.015021797999906994,
+    "training_resources": {
+        "time_seconds": 0.2778756460002114,
+        "baseline_rss_mib": 279.19921875,
+        "peak_rss_mib": 339.84765625,
+        "additional_peak_rss_mib": 60.6484375
+    },
+    "inference_resources": {
+        "time_seconds": 0.015021797999906994,
+        "baseline_rss_mib": 287.4453125,
+        "peak_rss_mib": 287.4453125,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 30620980805.666668,
+        "estimated_training_flops_excluding_eigh": 21620980805.666668,
+        "estimated_inference_flops": 35147000.0,
+        "training_rbf_exp_calls": 6197000,
+        "inference_rbf_exp_calls": 1300000,
+        "landmark_kernel_matrix_mib": 7.62939453125,
+        "one_training_batch_kernel_matrix_mib": 31.25,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 1000
+}

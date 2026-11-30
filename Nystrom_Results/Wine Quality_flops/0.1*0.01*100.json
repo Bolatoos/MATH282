@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.1,
+    "lambda": 0.01,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 1.030573937523521,
+        "std_cv_train_loss": 0.03168369403491801,
+        "mean_cv_val_loss": 1.038588670110384,
+        "std_cv_val_loss": 0.04737210502372388,
+        "fold_train_losses": [
+            1.051538192167333,
+            0.9823277146899441,
+            1.0719268831294602,
+            1.0384216950171663,
+            1.0086552026137021
+        ],
+        "fold_val_losses": [
+            1.099370581757914,
+            0.9758895106999954,
+            1.0876749208927934,
+            1.008961037839432,
+            1.0210472993617845
+        ]
+    },
+    "final_train_loss": 1.0208812141481614,
+    "final_test_loss": 1.0510971331188266,
+    "training_time": 0.009001799000088795,
+    "inference_time": 0.0021138860001883586,
+    "training_resources": {
+        "time_seconds": 0.009001799000088795,
+        "baseline_rss_mib": 311.2421875,
+        "peak_rss_mib": 311.2421875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0021138860001883586,
+        "baseline_rss_mib": 311.2421875,
+        "peak_rss_mib": 311.2421875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 231486305.66666666,
+        "estimated_training_flops_excluding_eigh": 222486305.66666666,
+        "estimated_inference_flops": 3538100.0,
+        "training_rbf_exp_calls": 529700,
+        "inference_rbf_exp_calls": 130000,
+        "landmark_kernel_matrix_mib": 0.0762939453125,
+        "one_training_batch_kernel_matrix_mib": 3.125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 100
+}

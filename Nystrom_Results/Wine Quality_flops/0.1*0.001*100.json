@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.1,
+    "lambda": 0.001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 1.0305704898324484,
+        "std_cv_train_loss": 0.0316838750955736,
+        "mean_cv_val_loss": 1.0385997182451596,
+        "std_cv_val_loss": 0.047311221453760745,
+        "fold_train_losses": [
+            1.051536010605912,
+            0.9823243250625252,
+            1.07192436742476,
+            1.038415457043102,
+            1.0086522890259426
+        ],
+        "fold_val_losses": [
+            1.0992849133259033,
+            0.975942824495348,
+            1.0876343443162584,
+            1.00909644497275,
+            1.0210400641155393
+        ]
+    },
+    "final_train_loss": 1.0208779257112983,
+    "final_test_loss": 1.0511339712300298,
+    "training_time": 0.008724153999992268,
+    "inference_time": 0.0014422180001929519,
+    "training_resources": {
+        "time_seconds": 0.008724153999992268,
+        "baseline_rss_mib": 308.921875,
+        "peak_rss_mib": 308.921875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0014422180001929519,
+        "baseline_rss_mib": 308.921875,
+        "peak_rss_mib": 308.921875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 231486305.66666666,
+        "estimated_training_flops_excluding_eigh": 222486305.66666666,
+        "estimated_inference_flops": 3538100.0,
+        "training_rbf_exp_calls": 529700,
+        "inference_rbf_exp_calls": 130000,
+        "landmark_kernel_matrix_mib": 0.0762939453125,
+        "one_training_batch_kernel_matrix_mib": 3.125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 100
+}

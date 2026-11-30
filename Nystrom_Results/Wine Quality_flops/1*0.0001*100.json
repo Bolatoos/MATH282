@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 1.0,
+    "lambda": 0.0001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 4.218357653926579,
+        "std_cv_train_loss": 0.08581628734216717,
+        "mean_cv_val_loss": 4.1576511363341,
+        "std_cv_val_loss": 0.0626032810119145,
+        "fold_train_losses": [
+            4.105751433395734,
+            4.371549433032308,
+            4.209008037787833,
+            4.195702765547258,
+            4.209776599869763
+        ],
+        "fold_val_losses": [
+            4.157878542839718,
+            4.266647861477914,
+            4.126661746809799,
+            4.161515368665934,
+            4.075552161877134
+        ]
+    },
+    "final_train_loss": 4.137736174850754,
+    "final_test_loss": 4.158541386194259,
+    "training_time": 0.008519691999936185,
+    "inference_time": 0.0017487340001025586,
+    "training_resources": {
+        "time_seconds": 0.008519691999936185,
+        "baseline_rss_mib": 311.046875,
+        "peak_rss_mib": 311.046875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0017487340001025586,
+        "baseline_rss_mib": 311.046875,
+        "peak_rss_mib": 311.046875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 231486305.66666666,
+        "estimated_training_flops_excluding_eigh": 222486305.66666666,
+        "estimated_inference_flops": 3538100.0,
+        "training_rbf_exp_calls": 529700,
+        "inference_rbf_exp_calls": 130000,
+        "landmark_kernel_matrix_mib": 0.0762939453125,
+        "one_training_batch_kernel_matrix_mib": 3.125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 100
+}

@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.1,
+    "lambda": 0.1,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 1.030875248476896,
+        "std_cv_train_loss": 0.031665630614585355,
+        "mean_cv_val_loss": 1.0387983014805655,
+        "std_cv_val_loss": 0.04785022807075397,
+        "fold_train_losses": [
+            1.0517380627049426,
+            0.9826334649601414,
+            1.0721559895103652,
+            1.0389294435375078,
+            1.0089192816715218
+        ],
+        "fold_val_losses": [
+            1.1003838009318234,
+            0.9756966766699399,
+            1.088211314333147,
+            1.0083332987963054,
+            1.0213664166716119
+        ]
+    },
+    "final_train_loss": 1.0211683418635356,
+    "final_test_loss": 1.050992790641952,
+    "training_time": 0.009115020000081131,
+    "inference_time": 0.0013420759996733977,
+    "training_resources": {
+        "time_seconds": 0.009115020000081131,
+        "baseline_rss_mib": 311.0546875,
+        "peak_rss_mib": 311.0546875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0013420759996733977,
+        "baseline_rss_mib": 311.0546875,
+        "peak_rss_mib": 311.0546875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 231486305.66666666,
+        "estimated_training_flops_excluding_eigh": 222486305.66666666,
+        "estimated_inference_flops": 3538100.0,
+        "training_rbf_exp_calls": 529700,
+        "inference_rbf_exp_calls": 130000,
+        "landmark_kernel_matrix_mib": 0.0762939453125,
+        "one_training_batch_kernel_matrix_mib": 3.125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 100
+}

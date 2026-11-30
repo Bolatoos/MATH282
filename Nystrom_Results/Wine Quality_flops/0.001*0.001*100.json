@@ -1,0 +1,58 @@
+{
+    "dataset": "Wine Quality_flops",
+    "model": "NystromKRR",
+    "n_train": 5197,
+    "n_test": 1300,
+    "n_features": 11,
+    "gamma": 0.001,
+    "lambda": 0.001,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.6973921260416315,
+        "std_cv_train_loss": 0.003665379090581122,
+        "mean_cv_val_loss": 0.7102790374447898,
+        "std_cv_val_loss": 0.01520468723054944,
+        "fold_train_losses": [
+            0.693222681360738,
+            0.7027798780850837,
+            0.6989218878502823,
+            0.693311916564828,
+            0.6987242663472256
+        ],
+        "fold_val_losses": [
+            0.7308639710791502,
+            0.6896753047229701,
+            0.7015422593124333,
+            0.7244802143634957,
+            0.7048334377458999
+        ]
+    },
+    "final_train_loss": 0.6987916391432949,
+    "final_test_loss": 0.7216627114454494,
+    "training_time": 0.009564024000155769,
+    "inference_time": 0.0016802099999040365,
+    "training_resources": {
+        "time_seconds": 0.009564024000155769,
+        "baseline_rss_mib": 285.171875,
+        "peak_rss_mib": 285.171875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "inference_resources": {
+        "time_seconds": 0.0016802099999040365,
+        "baseline_rss_mib": 285.171875,
+        "peak_rss_mib": 285.171875,
+        "additional_peak_rss_mib": 0.0
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 231486305.66666666,
+        "estimated_training_flops_excluding_eigh": 222486305.66666666,
+        "estimated_inference_flops": 3538100.0,
+        "training_rbf_exp_calls": 529700,
+        "inference_rbf_exp_calls": 130000,
+        "landmark_kernel_matrix_mib": 0.0762939453125,
+        "one_training_batch_kernel_matrix_mib": 3.125,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 100
+}
