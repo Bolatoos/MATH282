@@ -12,11 +12,11 @@ from utils import run_experiment
 # GAMMA_LIST = [0.01]
 # LAMBDA_LIST = [0.01]
 
-DATASET = "Wine Quality_best"
+DATASET = "Wine Quality_test"
 GAMMA_LIST = [0.01]
 LAMBDA_LIST = [0.01]
 
-N_COMPONENTS_LIST = [5000]
+N_COMPONENTS_LIST = [1000]
 N_FOLDS = 5
 SEED = 42
 RESULTS_DIR = Path("Nystrom_Results") / DATASET

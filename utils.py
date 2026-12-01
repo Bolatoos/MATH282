@@ -370,6 +370,7 @@ def run_experiment(
         "cross_validation": cv_results,
         "final_train_loss": train_loss,
         "final_test_loss": test_loss,
+        #"final_test_predictions": y_test_pred.tolist(),
         "training_time": training_resources["time_seconds"],
         "inference_time": inference_resources["time_seconds"],
         "training_resources": training_resources,
