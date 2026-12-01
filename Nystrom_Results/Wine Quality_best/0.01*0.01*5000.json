@@ -30,19 +30,19 @@
     },
     "final_train_loss": 0.6578397649753006,
     "final_test_loss": 0.6922823575963717,
-    "training_time": 11.069622992001314,
-    "inference_time": 0.09054735000063374,
+    "training_time": 10.87025730099981,
+    "inference_time": 0.07868871900018348,
     "training_resources": {
-        "time_seconds": 11.069622992001314,
-        "baseline_rss_mib": 270.9765625,
-        "peak_rss_mib": 1229.4296875,
-        "additional_peak_rss_mib": 958.453125
+        "time_seconds": 10.87025730099981,
+        "baseline_rss_mib": 268.1796875,
+        "peak_rss_mib": 1228.03515625,
+        "additional_peak_rss_mib": 959.85546875
     },
     "inference_resources": {
-        "time_seconds": 0.09054735000063374,
-        "baseline_rss_mib": 278.6328125,
-        "peak_rss_mib": 328.12109375,
-        "additional_peak_rss_mib": 49.48828125
+        "time_seconds": 0.07868871900018348,
+        "baseline_rss_mib": 273.890625,
+        "peak_rss_mib": 323.5546875,
+        "additional_peak_rss_mib": 49.6640625
     },
     "cost_estimate": {
         "estimated_training_flops": 1729484467472.3335,
