@@ -1,0 +1,58 @@
+{
+    "dataset": "California Housing_best",
+    "model": "NystromKRR",
+    "n_train": 16512,
+    "n_test": 4128,
+    "n_features": 8,
+    "gamma": 0.1,
+    "lambda": 0.01,
+    "n_folds": 5,
+    "seed": 42,
+    "cross_validation": {
+        "mean_cv_train_loss": 0.5155823240290778,
+        "std_cv_train_loss": 0.003385708691174165,
+        "mean_cv_val_loss": 0.5620209938341356,
+        "std_cv_val_loss": 0.017407005559564464,
+        "fold_train_losses": [
+            0.5117403692962795,
+            0.5155024640225963,
+            0.5198391282923486,
+            0.5119240104955355,
+            0.5189056480386285
+        ],
+        "fold_val_losses": [
+            0.5723585490261023,
+            0.5602436929555328,
+            0.5400868849968543,
+            0.5891341327381775,
+            0.5482817094540112
+        ]
+    },
+    "final_train_loss": 0.5169120845882444,
+    "final_test_loss": 0.5638489049287874,
+    "training_time": 38.69403702099953,
+    "inference_time": 0.34195215700037807,
+    "training_resources": {
+        "time_seconds": 38.69403702099953,
+        "baseline_rss_mib": 425.4140625,
+        "peak_rss_mib": 2294.41796875,
+        "additional_peak_rss_mib": 1869.00390625
+    },
+    "inference_resources": {
+        "time_seconds": 0.34195215700037807,
+        "baseline_rss_mib": 425.328125,
+        "peak_rss_mib": 644.203125,
+        "additional_peak_rss_mib": 218.875
+    },
+    "cost_estimate": {
+        "estimated_training_flops": 6555556322348.666,
+        "estimated_training_flops_excluding_eigh": 3468556322348.6665,
+        "estimated_inference_flops": 607083792.0,
+        "training_rbf_exp_calls": 164584000,
+        "inference_rbf_exp_calls": 28896000,
+        "landmark_kernel_matrix_mib": 373.84033203125,
+        "one_training_batch_kernel_matrix_mib": 218.75,
+        "note": "Training FLOPs include an approximate 9*m^3 cost for eigh; actual cost depends on the LAPACK implementation. Numerical rank is assumed to be full."
+    },
+    "n_components": 7000
+}

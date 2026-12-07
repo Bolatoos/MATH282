@@ -8,13 +8,13 @@ from utils import run_experiment
 # GAMMA_LIST = [0.01]
 # LAMBDA_LIST = [0.001]
 
-DATASET = "Wine Quality_flops"
-GAMMA_LIST = [0.01]
-LAMBDA_LIST = [0.01]
-
-# DATASET = "California Housing_flops"
-# GAMMA_LIST = [0.1]
+# DATASET = "Wine Quality_flops"
+# GAMMA_LIST = [0.01]
 # LAMBDA_LIST = [0.01]
+
+DATASET = "California Housing_best"
+GAMMA_LIST = [0.1]
+LAMBDA_LIST = [0.01]
 
 N_FOLDS = 5
 SEED = 42
