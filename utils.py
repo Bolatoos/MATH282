@@ -396,10 +396,7 @@ def run_experiment(
         suffix = ""
 
     results_dir.mkdir(parents=True, exist_ok=True)
-    save_path = (
-        results_dir
-        / f"{gamma:g}*{lambda_term:g}{suffix}.json"
-    )
+    save_path = (results_dir / f"{gamma:g}*{lambda_term:g}{suffix}.json")
 
     with open(save_path, "w", encoding="utf-8") as file:
         json.dump(result, file, indent=4)
