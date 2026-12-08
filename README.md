@@ -1,21 +1,44 @@
-### MATH 282 ML Course Project
-Compare 3 different ML algorithms.
+### MATH 282 · Machine Learning Course Project
 
-### How to use github
-git pull
-git add .
-git commit -m "help tips for update"
-git push
+This project compares three kernel regression methods: Kernel Ridge Regression (KRR), the Nyström approximation, and Random Fourier Features (RFF).
 
-### Setup environment
-conda create -n 'name' python=3.11
+**Environment setup**
+
+Create and activate the Conda environment, then install the dependencies.
+
+```bash
+conda create -n math282 python=3.11
+conda activate math282
 conda install numpy pandas scikit-learn
-conda activate 'name'
-
-### Datasets
 pip install ucimlrepo
+```
 
-### Experiments
-OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 python demo_KRR.py
-OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 python demo_Nystrom.py
-OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 python demo_RFF.py
+**Run the experiments**
+
+```bash
+# Kernel Ridge Regression
+python demo_KRR.py
+
+# Nyström approximation
+python demo_Nystrom.py
+
+# Random Fourier Features
+python demo_RFF.py
+```
+
+**Git workflow**
+
+Pull the latest changes before you start working.
+
+```bash
+git pull
+```
+
+After making your changes, review them and replace the example commit message with a short description of your update.
+
+```bash
+git status
+git add .
+git commit -m "Update experiment instructions"
+git push
+```
